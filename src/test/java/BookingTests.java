@@ -1,11 +1,21 @@
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.Test;
+import org.testng.Reporter;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
 
 public class BookingTests {
+
+    public String lerJson(String caminhoArquivo) throws IOException {
+        return new String(Files.readAllBytes(Paths.get(caminhoArquivo)));
+    }
 
     // Define um metodo de teste
     @Test
@@ -47,13 +57,24 @@ public class BookingTests {
 
     }
 
-    //Manutenção
-    /*@Test
-    public void testCreateBooking() {
-        given()
-            .when()
-            .then()
-            .statusCode(200);
+    @Test
+    public void testCreateBooking() throws IOException {
+        RestAssured.baseURI = "https://restful-booker.herokuapp.com";
+        String jsonBody = lerJson("src/test/resources/payloads/reserva.json");
 
-    }*/
+        given()
+                .header("Content-Type", "application/json")
+                .body(jsonBody)
+
+                .when()
+                .post("/booking")
+
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("schemas/booking-schema.json"));
+
+        Reporter.log("[PASS] Status Code: 200 OK", true);
+        Reporter.log("[PASS] Contrato JSON validado com sucesso!", true);
+
+    }
 }
