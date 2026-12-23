@@ -30,13 +30,13 @@ RestfulBooker/
     │   └── Main.java
     └── test/
         ├── java/
-        │   └── BookingTests.java
+        │   └── BookingTest.java
         └── resources/payload/
             └── reserva.json
 ```
 
 - `Main.java` contém uma classe inicial com o método principal.
-- `BookingTests.java` reúne os testes de consulta e suas validações.
+- `BookingTest.java` reúne os testes de consulta e suas validações.
 - `reserva.json` contém um exemplo de dados de reserva. Os testes atuais não carregam esse arquivo.
 - `pom.xml` declara as dependências e a versão de compilação do Java.
 
@@ -64,7 +64,7 @@ mvn test
 Para selecionar a classe de testes.
 
 ```bash
-mvn -Dtest=BookingTests test
+mvn -Dtest=BookingTest test
 ```
 
 O POM declara a API do JUnit Jupiter, mas não fixa a versão do Maven Surefire nem declara explicitamente o mecanismo de execução do JUnit. Caso o Maven informe que nenhum teste foi executado, verifique a configuração do Surefire e do JUnit Jupiter antes de interpretar o resultado. Quando executados pelo Surefire, os relatórios normalmente ficam em `target/surefire-reports/`.
