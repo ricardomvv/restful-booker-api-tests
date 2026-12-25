@@ -1,0 +1,4 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Thu Dec 24 11:08:51 BRT 2026","Thu Dec 24 11:08:52 BRT 2026","993","","BookingTest","","BookingTest","testCreateBooking","testCreateBooking()",""
+"passed","Thu Dec 24 11:08:52 BRT 2026","Thu Dec 24 11:08:53 BRT 2026","741","","BookingTest","","BookingTest","testGetBooking","testGetBooking()",""
+"failed","Thu Dec 24 11:08:49 BRT 2026","Thu Dec 24 11:08:51 BRT 2026","2217","","BookingTest","","BookingTest","testGetBookingID","testGetBookingID()",""
