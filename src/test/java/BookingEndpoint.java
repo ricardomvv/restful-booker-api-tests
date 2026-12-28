@@ -18,6 +18,18 @@ public class BookingEndpoint {
         return new String(Files.readAllBytes(Paths.get(caminhoArquivo)));
     }
 
+    public String getToken() {
+        return given()
+                .contentType("application/json")
+                .body("{\"username\":\"admin\",\"password\":\"password123\"}")
+                .when()
+                .post(BASE_URL + "/auth")
+                .then()
+                .statusCode(200)
+                .extract()
+                .path("token");
+    }
+
     public void getAllBookings() {
         RestAssured.baseURI = BASE_URL;
 
