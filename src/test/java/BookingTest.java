@@ -21,4 +21,19 @@ public class BookingTest {
     public void testCreateBooking() throws IOException {
         bookingEndpoint.createBookings();
     }
+
+    @Test
+    public void testUpdateBooking(){
+        //Manutenção
+    }
+
+    @Test
+    public void testPartialUpdateBooking(){
+        //Manutenção
+    }
+
+    @Test
+    public void testDeleteBooking(){
+        //Manutenção
+    }
 }
