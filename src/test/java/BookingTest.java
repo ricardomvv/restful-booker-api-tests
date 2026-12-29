@@ -7,7 +7,7 @@ public class BookingTest {
     BookingEndpoint bookingEndpoint = new BookingEndpoint();
 
     @Test
-    public void testCreateToken(){
+    public void testCreateToken() {
         bookingEndpoint.getToken();
     }
 
@@ -17,8 +17,9 @@ public class BookingTest {
     }
 
     @Test
-    public void testGetBookingId() {
-        bookingEndpoint.getBookingsId();
+    public void testGetBookingId() throws IOException {
+        int bookingId = bookingEndpoint.createBookings();
+        bookingEndpoint.getBookingsId(bookingId);
     }
 
     @Test
@@ -27,8 +28,12 @@ public class BookingTest {
     }
 
     @Test
-    public void testUpdateBooking() {
-        //Manutenção
+    public void testUpdateBooking() throws IOException {
+
+        int bookingId = bookingEndpoint.createBookings();
+        String token = bookingEndpoint.getToken();
+
+        bookingEndpoint.updateBooking(bookingId, token);
     }
 
     @Test
