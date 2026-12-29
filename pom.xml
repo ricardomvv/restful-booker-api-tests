@@ -55,7 +55,7 @@
             <version>5.5.2</version>
         </dependency>
 
-        <!-- Essa dependência permite que o Allure capture os eventos dos testes feitos com JUnit 5 e gere relatórios ricos com base nisso -->
+        <!-- Purpose: Permite que o Allure capture os eventos dos testes feitos com JUnit 5 e gere relatórios ricos com base nisso -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-junit5</artifactId>
@@ -68,7 +68,7 @@
     <build>
         <plugins>
 
-            <!-- Esse plugin é responsável por executar os testes unitários via Maven (mvn test). A configuração extra do listener é necessária para integrar com o Allure e salvar os resultados na pasta correta -->
+            <!-- Purpose: Responsável por executar os testes unitários via Maven (mvn test). A configuração extra do listener é necessária para integrar com o Allure e salvar os resultados na pasta correta -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
