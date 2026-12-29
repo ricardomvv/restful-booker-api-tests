@@ -1,11 +1,11 @@
 {
   "firstname": "Mark",
-  "lastname": "Brown",
-  "totalprice": 570,
+  "lastname": "Smith",
+  "totalprice": 600,
   "depositpaid": false,
   "bookingdates": {
-    "checkin": "2016-07-30",
-    "checkout": "2020-12-22"
+    "checkin": "2026-01-01",
+    "checkout": "2026-01-02"
   },
   "additionalneeds": "Breakfast"
 }

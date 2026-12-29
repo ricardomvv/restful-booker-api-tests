@@ -41,40 +41,67 @@ public class BookingEndpoint {
                 .statusCode(200);
     }
 
-    public void getBookingsId() {
-        RestAssured.baseURI = BASE_URL;
+    public void getBookingsId(int bookingId) {
 
         given()
                 .header("Accept", "application/json")
                 .when()
-                .get("/booking/595")
+                .get(BASE_URL + "/booking/{id}", bookingId)
                 .then()
+                .log().all()
                 .statusCode(200)
-                .body("firstname", equalTo("John"))
+                .body("firstname", equalTo("Mark"))
                 .body("lastname", equalTo("Smith"))
-                .body("totalprice", equalTo(111))
-                .body("depositpaid", is(true))
-                .body("bookingdates.checkin", equalTo("2018-01-01"))
-                .body("bookingdates.checkout", equalTo("2019-01-01"))
+                .body("totalprice", equalTo(600))
+                .body("depositpaid", is(false))
+                .body("bookingdates.checkin", equalTo("2026-01-01"))
+                .body("bookingdates.checkout", equalTo("2026-01-02"))
                 .body("additionalneeds", equalTo("Breakfast"));
     }
 
-    public void createBookings() throws IOException {
+    public int createBookings() throws IOException {
         RestAssured.baseURI = BASE_URL;
 
         String jsonBody = lerJson("src/test/resources/payloads/reserva.json");
 
-        given()
+        int bookingId = given()
                 .header("Content-Type", "application/json")
                 .body(jsonBody)
                 .when()
                 .post("/booking")
                 .then()
+                .log().all()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("schemas/booking-schema.json"));
+                .body(matchesJsonSchemaInClasspath("schemas/booking-schema.json"))
+                .extract()
+                .path("bookingid");
 
-        Reporter.log("[PASS] Status Code: 200 OK", true);
-        Reporter.log("[PASS] Contrato JSON validado com sucesso!", true);
+        return bookingId;
+
+    }
+
+    public void updateBooking(int bookingId, String token) throws IOException {
+
+        String jsonBody = lerJson("src/test/resources/payloads/atualizacao_completa.json");
+
+        given()
+                .contentType("application/json")
+                .accept("application/json")
+                .cookie("token", token)
+                .body(jsonBody)
+                .when()
+                .put(BASE_URL + "/booking/{id}", bookingId)
+                .then()
+                .log().all()
+                .statusCode(200)
+                .body("firstname", equalTo("Ricardo"))
+                .body("lastname", equalTo("Atualizacao"))
+                .body("totalprice", equalTo(498))
+                .body("depositpaid", is(true))
+                .body("bookingdates.checkin", equalTo("2026-12-23"))
+                .body("bookingdates.checkout", equalTo("2026-12-26"))
+                .body("additionalneeds", equalTo("Dinner"));
+
     }
 
 }
