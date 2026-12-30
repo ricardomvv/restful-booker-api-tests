@@ -104,4 +104,23 @@ public class BookingEndpoint {
 
     }
 
+    public void partialUpdateBooking(int bookingId, String token) {
+
+        String jsonBody = "{\"firstname\":\"Eduardo\",\"lastname\":\"Oliver\"}";
+
+        given()
+                .contentType("application/json")
+                .accept("application/json")
+                .cookie("token", token)
+                .body(jsonBody)
+                .when()
+                .patch(BASE_URL + "/booking/{id}", bookingId)
+                .then()
+                .statusCode(200)
+                .body("firstname", equalTo("Eduardo"))
+                .body("lastname", equalTo("Oliver"))
+                .body("totalprice", equalTo(600))
+                .body("depositpaid", is(false));
+    }
+
 }
