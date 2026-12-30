@@ -37,8 +37,11 @@ public class BookingTest {
     }
 
     @Test
-    public void testPartialUpdateBooking() {
-        //Manutenção
+    public void testPartialUpdateBooking() throws IOException {
+        int bookingId = bookingEndpoint.createBookings();
+        String token = bookingEndpoint.getToken();
+
+        bookingEndpoint.partialUpdateBooking(bookingId, token);
     }
 
     @Test
