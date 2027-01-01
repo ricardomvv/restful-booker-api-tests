@@ -343,18 +343,6 @@ Esses diretórios podem ser gerados localmente durante o desenvolvimento e a exe
 - Os payloads de criação e atualização completa são armazenados em arquivos JSON.
 - O payload da atualização parcial está definido diretamente no método Java.
 
-## Próximas melhorias
-
-- [ ] Validar a exclusão da reserva com uma consulta GET após o DELETE.
-- [ ] Validar a persistência dos dados após PUT e PATCH.
-- [ ] Implementar a limpeza automática das reservas criadas pelos testes.
-- [ ] Adicionar cenários negativos de autenticação.
-- [ ] Adicionar testes com payloads inválidos.
-- [ ] Melhorar a organização dos logs de requisição e resposta.
-- [ ] Padronizar a leitura dos arquivos de payload.
-- [ ] Alinhar as versões das dependências do Rest Assured.
-- [ ] Integrar a execução dos testes a uma pipeline de CI.
-
 ## Referências
 
 - [Restful Booker](https://restful-booker.herokuapp.com/apidoc/index.html)
