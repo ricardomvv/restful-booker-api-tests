@@ -123,4 +123,8 @@ public class BookingEndpoint {
                 .body("depositpaid", is(false));
     }
 
+    public void deleteBooking (int bookingId, String token){
+        //Manutenção
+    }
+
 }
