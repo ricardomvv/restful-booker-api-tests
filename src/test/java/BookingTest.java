@@ -45,7 +45,10 @@ public class BookingTest {
     }
 
     @Test
-    public void testDeleteBooking() {
-        //Manutenção
+    public void testDeleteBooking() throws IOException {
+        int bookingId = bookingEndpoint.createBookings();
+        String token = bookingEndpoint.getToken();
+
+        bookingEndpoint.deleteBooking(bookingId, token);
     }
 }
