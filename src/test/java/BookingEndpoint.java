@@ -124,7 +124,12 @@ public class BookingEndpoint {
     }
 
     public void deleteBooking (int bookingId, String token){
-        //Manutenção
+        given()
+                .cookie("token", token)
+                .when()
+                .delete(BASE_URL + "/booking/{id}", bookingId)
+                .then()
+                .statusCode(201);
     }
 
 }
